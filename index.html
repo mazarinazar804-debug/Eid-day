@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for Theme Colors */
+        :root {
+            --dark-green: #0a2e24;
+            --emerald: #114a3b;
+            --gold: #d4af37;
+            --light-gold: #f9e596;
+            --white: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--emerald) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        /* Decorative Background Elements */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0; /* Hidden initially */
+            transition: opacity 2s ease-in;
+        }
+
+        .stars.animate {
+            opacity: 0.6;
+            animation: twinkle 4s infinite alternate;
+        }
+
+        .container {
+            position: relative;
+            text-align: center;
+            padding: 3rem;
+            max-width: 600px;
+            width: 80%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .animate-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin: 0;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .user-name-display {
+            color: var(--white);
+            font-size: 2.5rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--light-gold);
+            margin: 10px 0;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 20px;
+            color: #e0e0e0;
+        }
+
+        /* Input styling */
+        input[type="text"] {
+            width: 80%;
+            padding: 12px 20px;
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            color: var(--white);
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border: 1px solid var(--light-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 35px;
+            background: transparent;
+            color: var(--gold);
+            text-decoration: none;
+            border: 2px solid var(--gold);
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--dark-green);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .user-name-display { font-size: 1.8rem; }
+            .container { padding: 2rem; width: 85%; }
+            .arabic-text { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="stars" id="starBackground"></div>
+
+    <div class="container" id="welcomeScreen">
+        <div class="icon">✨</div>
+        <h1>Welcome</h1>
+        <p>Please enter your name to view your special greeting.</p>
+        <input type="text" id="nameInput" placeholder="Enter your name..." autocomplete="off">
+        <br>
+        <button class="btn" onclick="startGreeting()">Open Greeting</button>
+    </div>
+
+    <div class="container hidden" id="greetingScreen">
+        <div class="icon animate-icon">🌙✨</div>
+        <div class="arabic-text">عيد مبارك</div>
+        <h1>Eid Mubarak, <span class="user-name-display" id="displayName"></span></h1>
+        <p>May this beautiful occasion bring joy, peace, and prosperity to your heart and home. Wishing you and your loved ones a blessed day.</p>
+        <a href="#" class="btn">Continue to Site</a>
+    </div>
+
+    <script>
+        function startGreeting() {
+            const nameInput = document.getElementById('nameInput').value.trim();
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const greetingScreen = document.getElementById('greetingScreen');
+            const displayName = document.getElementById('displayName');
+            const bgMusic = document.getElementById('bgMusic');
+            const starBackground = document.getElementById('starBackground');
+
+            // Validate that the user typed something
+            if (nameInput === "") {
+                alert("Please enter your name to continue!");
+                return;
+            }
+
+            // Set the name in the greeting
+            displayName.innerText = nameInput + "!";
+
+            // Play the music
+            bgMusic.play().catch(error => {
+                console.log("Audio playback was prevented by the browser.", error);
+            });
+
+            // Hide welcome screen, show greeting screen
+            welcomeScreen.classList.add('hidden');
+            greetingScreen.classList.remove('hidden');
+
+            // Start background animations
+            starBackground.classList.add('animate');
+        }
+
+        // Allow pressing "Enter" key to submit the name
+        document.getElementById("nameInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                startGreeting();
+            }
+        });
+    </script>
+
+</body>
+</html>
